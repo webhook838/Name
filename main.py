@@ -25,6 +25,10 @@ class MyBot(discord.Client):
 
 bot = MyBot()
 
+@bot.event
+async def on_ready():
+    await start_web_server()
+    print(f"Logged in as {bot.user}")
 
 @bot.tree.command(
     name="sendemail", description="Send a custom email via Discord"
